@@ -203,6 +203,10 @@ agora/
 
 ---
 
+## 致谢
+
+Agora 的核心 Council agents（18 位）和审议协议基础源自 [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) 项目，感谢原作者的开创性工作。
+
 ## License
 
 MIT License.
