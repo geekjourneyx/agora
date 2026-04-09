@@ -205,4 +205,4 @@ agora/
 
 ## License
 
-CC0 1.0 Universal — public domain dedication.
+MIT License.

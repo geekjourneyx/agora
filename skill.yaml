@@ -4,4 +4,4 @@ version: "0.2.0"
 author: "Professor Li"
 type: skill
 tags: [deliberation, multi-agent, council, life-decisions, philosophy, psychology, strategy]
-license: CC0-1.0
+license: MIT
