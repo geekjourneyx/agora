@@ -1,58 +1,32 @@
-# Agora
+# Agora — 人生全场景多领域审议技能集
 
-**人生全场景多领域审议技能集**
+**6 个审议室 · 31 位思想家 · 1 个智能路由器 · 黑格尔正反合结构**
 
-名字取自古希腊城邦广场——市民把一切问题带到那里：技术、商业、政治、爱情、意义。
+Agora 是一个基于 Claude Code 构建的多 Agent 审议系统，覆盖工程、商业、人生抉择、关系、心理韧性、创造性突破六大领域。输入你的问题，AI 自动组建专家面板，通过结构化辩证得出深度结论。
 
----
+> 名字取自古希腊城邦广场（Agora）——市民把一切问题带到那里：技术、商业、政治、爱情、意义。
 
-## 什么是 Agora
+## 亮点
 
-Agora 是一个覆盖人生全场景的多 Agent 审议技能集合，基于 Claude Code 的 Agent/Skill 架构构建。它包含：
-
-- **6 个专属审议室 (Rooms)**，每个聚焦一个人生领域
-- **31 位思想家 (Agents)**，13 位 Agora 专属 + 18 位来自 Council（已内置）
-- **1 个智能路由器 `/agora`**，自动分析问题并导向正确的房间
-- **共享审议协议**，8步流程，黑格尔正反合结构，两个 AskUserQuestion 交互点
-
-**与 Council 的关系**：Agora 是 Council 的扩展，不是替代。Agora 内置了 18 个 council-* agent，无需单独安装 Council 即可使用。两者可以共存，各有侧重。
-
----
-
-## 6 个审议室
-
-| 审议室 | 触发场景 | 核心问题类型 |
-|--------|---------|------------|
-| `/forge` 锻造坊 | 工程与架构 | "该用什么架构？" "这段代码为什么有问题？" |
-| `/bazaar` 集市 | 商业与战略 | "怎么定价？" "要不要进入这个市场？" |
-| `/oracle` 神谕所 | 人生十字路口 | "要不要辞职？" "我的人生方向是什么？" |
-| `/hearth` 火炉边 | 关系与家庭 | "怎么跟孩子沟通？" "这段感情值得继续吗？" |
-| `/clinic` 诊疗室 | 心理韧性 | "怎么对抗拖延？" "我怎么从倦怠中恢复？" |
-| `/atelier` 工作坊 | 创造性突破 | "我为什么写不出东西？" "怎么建立创作流程？" |
-
----
+- **智能路由** — `/agora` 一个入口，自动分析问题并导向正确的审议室
+- **31 位思想家** — 波普尔、康德、尼采、萨特、荣格、庄子……跨越东西方哲学、心理学、经济学
+- **黑格尔正反合** — 不只是投票，而是 Thesis → Antithesis → Synthesis 的辩证升华
+- **两次交互** — 审议中确认理解、决定深度，全程可引导
+- **自包含** — 无需安装其他技能，开箱即用
 
 ## 快速开始
 
-### 安装
-
-**方式一：npx 一键安装（推荐）**
+**前置条件**：已安装 [Claude Code](https://docs.anthropic.com/en/docs/claude-code)。
 
 ```bash
+# 安装（推荐）
 npx skills add https://github.com/geekjourneyx/agora
-```
 
-**方式二：git clone 手动安装**
-
-```bash
+# 或手动安装
 git clone https://github.com/geekjourneyx/agora.git ~/.claude/skills/agora
 ```
 
-**前置条件**：无。Agora 自包含，无需安装其他技能。
-
-### 基本使用
-
-```
+```text
 # 智能路由（推荐）
 /agora 要不要辞职去创业？
 
@@ -68,145 +42,79 @@ git clone https://github.com/geekjourneyx/agora.git ~/.claude/skills/agora
 /agora --list
 ```
 
----
+## 6 个审议室
+
+| 审议室 | 命令 | 领域 | 典型问题 |
+|--------|------|------|---------|
+| 锻造坊 | `/forge` | 工程与架构 | "该用什么架构？" "这段代码为什么有问题？" |
+| 集市 | `/bazaar` | 商业与战略 | "怎么定价？" "要不要进入这个市场？" |
+| 神谕所 | `/oracle` | 人生十字路口 | "要不要辞职？" "我的人生方向是什么？" |
+| 火炉边 | `/hearth` | 关系与家庭 | "怎么跟孩子沟通？" "这段感情值得继续吗？" |
+| 诊疗室 | `/clinic` | 心理韧性 | "怎么对抗拖延？" "我怎么从倦怠中恢复？" |
+| 工作坊 | `/atelier` | 创造性突破 | "我为什么写不出东西？" "怎么建立创作流程？" |
 
 ## 使用模式
 
-### Full Mode（默认）
-8步完整审议，含两个 AskUserQuestion 交互点，黑格尔正反合结构。
+| 模式 | 命令 | 说明 |
+|------|------|------|
+| **Full**（默认） | `/forge "问题"` | 8 步完整审议，两次交互，黑格尔正反合 |
+| **Quick** | `/forge --quick "问题"` | 2 轮快速模式，无交互，适合快速决策 |
+| **Duo** | `/forge --duo "张力"` | 双人辩证，3 轮，探索核心张力 |
+| **Triad** | `/forge --triad architecture "问题"` | 预定义三人组，精准匹配问题域 |
+| **Full Panel** | `/oracle --full "问题"` | 调用全部成员（6-7 位） |
 
-```
-/forge "Should we migrate to microservices?"
-```
+## 13 位 Agora 专属思想家
 
-### Quick Mode
-2轮快速模式，无交互，适合快速决策。
+| 思想家 | 核心方法论 | 隶属审议室 |
+|--------|-----------|-----------|
+| 卡尔·波普尔 | 证伪主义 / 红队 | forge |
+| 伊曼努尔·康德 | 绝对律令 / 可普遍化 | hearth, forge |
+| 奥卡姆的威廉 | 奥卡姆剃刀 / 复杂度审计 | forge, atelier |
+| 弗里德里希·尼采 | 创造性破坏 / 价值重估 | forge, oracle, atelier |
+| 让-保罗·萨特 | 存在自由 / 激进责任 | oracle |
+| 卡尔·荣格 | 阴影整合 / 个体化 | oracle, clinic |
+| 埃里希·弗洛姆 | 爱的艺术 / 生产性取向 | hearth |
+| 阿尔弗雷德·阿德勒 | 课题分离 / 共同体感觉 | hearth |
+| 维克多·弗兰克尔 | 意义疗法 / 态度自由 | clinic, oracle |
+| B.F.斯金纳 | 行为主义 / 环境设计 | clinic |
+| 约瑟夫·熊彼特 | 创造性毁灭 / 企业家精神 | bazaar |
+| 庄子 | 逍遥游 / 齐物论 | hearth, clinic |
+| 路德维希·维特根斯坦 | 语言游戏 / 概念分解 | forge, atelier |
 
-```
-/forge --quick "Add Redis caching here?"
-/oracle --quick "Should I accept this job offer?"
-```
-
-### Duo Mode
-双人辩证，3轮，适合探索核心张力。
-
-```
-/forge --duo "Microservices vs monolith"
-/oracle --duo "Security vs meaning"
-```
-
-### Triad Mode
-预定义三人组，精准匹配域内问题。
-
-```
-/forge --triad architecture "Monorepo or polyrepo?"
-/clinic --triad burnout "I've been running on empty for months"
-/bazaar --triad pricing "What should our SaaS pricing be?"
-```
-
-### Full Panel
-调用某 room 的全部成员（6-7 位）。
-
-```
-/oracle --full "I'm at a complete crossroads in my life"
-```
-
----
-
-## 13 个 Agora 专属 Agent
-
-| Agent | 人物 | 核心方法论 | 所属 Rooms |
-|-------|------|-----------|-----------|
-| `agora-popper` | 卡尔·波普尔 | 证伪主义/红队 | forge |
-| `agora-kant` | 伊曼努尔·康德 | 绝对律令/可普遍化 | hearth, forge |
-| `agora-occam` | 奥卡姆的威廉 | 奥卡姆剃刀/复杂度审计 | forge, atelier |
-| `agora-nietzsche` | 弗里德里希·尼采 | 创造性破坏/价值重估 | forge, oracle, atelier |
-| `agora-sartre` | 让-保罗·萨特 | 存在自由/激进责任 | oracle |
-| `agora-jung` | 卡尔·荣格 | 阴影整合/个体化 | oracle, clinic |
-| `agora-fromm` | 埃里希·弗洛姆 | 爱的艺术/生产性取向 | hearth |
-| `agora-adler` | 阿尔弗雷德·阿德勒 | 课题分离/共同体感觉 | hearth |
-| `agora-frankl` | 维克多·弗兰克尔 | 意义疗法/态度自由 | clinic, oracle |
-| `agora-skinner` | B.F.斯金纳 | 行为主义/环境设计 | clinic |
-| `agora-schumpeter` | 约瑟夫·熊彼特 | 创造性毁灭/企业家精神 | bazaar |
-| `agora-zhuangzi` | 庄子 | 逍遥游/齐物论 | hearth, clinic |
-| `agora-wittgenstein` | 路德维希·维特根斯坦 | 语言游戏/F/D/Q分解 | forge, atelier |
-
----
+另有 18 位来自 Council 的思想家（费曼、图灵、老子、孙子、塔勒布等），已内置，无需额外安装。
 
 ## 审议协议
 
-Agora 使用 8 步审议协议（Council 的 7 步升级版）：
+8 步结构化流程，升级自 Council 的 7 步协议：
 
 ```
-STEP 0: Parse Mode + Select Panel
-STEP 1: Evidence Gathering (room-specific)
-STEP 2: Problem Restate + ★AskUserQuestion #1
-STEP 3: Round 1 — Informed Independent Analysis (parallel, blind)
-STEP 4: Adaptive Depth Gate + ★AskUserQuestion #2
-STEP 5: Round 2 — Hegelian Cross-Examination (if needed)
-STEP 6: Coordinator Synthesis
-STEP 7: Room-Specific Verdict
+STEP 0  解析模式 + 组建面板
+STEP 1  证据收集（按 Room 定制）
+STEP 2  问题重述 + ★交互确认
+STEP 3  第一轮 — 独立分析（并行、盲审）
+STEP 4  自适应深度门控 + ★交互决策
+STEP 5  第二轮 — 黑格尔交叉审查（按需）
+STEP 6  协调者综合
+STEP 7  Room 裁决
 ```
 
-两个 AskUserQuestion 交互点：
-- **Step 2b**：确认理解是否准确
-- **Step 4b**：决定审议深度（接受/深挖/跳过）
+核心机制：Round 2 中每位 agent 必须提出 **Synthesis**（不能只选边站），Coordinator 识别 Thesis（多数派）→ Antithesis（最强少数派）→ Synthesis（更高整合）。
 
-### 黑格尔正反合结构
-Round 2 中每位 agent 必须提出 Synthesis（不能只选边站），Coordinator 在 Step 6 识别：
-- **Thesis**：多数派立场
-- **Antithesis**：最强少数派立场
-- **Synthesis**：超越两者的更高整合
+## 与 Council 的关系
 
----
+Agora 是 [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) 的扩展，不是替代。Agora 内置了全部 18 个 council-* agent，无需单独安装 Council。两者可以共存，各有侧重。
 
 ## 卸载
 
 ```bash
-# npx 安装的
-npx skills remove agora
-
-# git clone 安装的
-rm -rf ~/.claude/skills/agora
+npx skills remove agora          # npx 安装的
+rm -rf ~/.claude/skills/agora    # git clone 安装的
 ```
-
----
-
-## 文件结构
-
-```
-agora/
-├── SKILL.md              ← /agora 智能路由器
-├── _meta.json
-├── skill.yaml
-├── README.md
-├── LICENSE
-├── .gitignore
-├── protocol/
-│   ├── deliberation.md   ← 8步共享协议（核心）
-│   ├── evidence-first.md
-│   ├── adaptive-depth.md
-│   ├── tacit-knowledge.md
-│   └── verdict-templates.md
-├── agents/               ← 13个 agora-* + 18个 council-* agents
-│   ├── agora-popper.md
-│   ├── ...
-│   └── council-*.md      ← 18个内置 Council agents
-└── rooms/
-    ├── forge/SKILL.md    ← /forge 锻造坊
-    ├── bazaar/SKILL.md   ← /bazaar 集市
-    ├── oracle/SKILL.md   ← /oracle 神谕所
-    ├── hearth/SKILL.md   ← /hearth 火炉边
-    ├── clinic/SKILL.md   ← /clinic 诊疗室
-    └── atelier/SKILL.md  ← /atelier 工作坊
-```
-
----
 
 ## 致谢
 
-Agora 的核心 Council agents（18 位）和审议协议基础源自 [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) 项目，感谢原作者的开创性工作。
+Agora 的核心 Council agents（18 位）和审议协议基础源自 [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence)，感谢原作者的开创性工作。
 
 ## License
 
-MIT License.
+[MIT](LICENSE)
